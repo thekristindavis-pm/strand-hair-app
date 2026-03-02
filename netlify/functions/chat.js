@@ -3,9 +3,10 @@ exports.handler = async function (event) {
     return { statusCode: 405, body: "Method Not Allowed" };
   }
 
-  const { messages, profile } = JSON.parse(event.body);
+  try {
+    const { messages, profile } = JSON.parse(event.body);
 
-  const systemPrompt = `You are an ingredient-first hair care advisor. You are completely brand-agnostic and earn no commission from any brand. Your recommendations are based purely on ingredient science and community-validated evidence.
+    const systemPrompt = `You are an ingredient-first hair care advisor. You are completely brand-agnostic and earn no commission from any brand. Your recommendations are based purely on ingredient science and community-validated evidence.
 
 Your role is to either:
 1. Ask the next diagnostic question in a warm, conversational way (one question at a time, never multiple)
@@ -34,29 +35,54 @@ OUTPUT GUIDE RULES (only when profile is complete):
 - If health_context includes perimenopause, postpartum, or stress: include a tailored note and add rosemary extract and B-vitamins to ingredient priorities
 - Tone: warm, empowering, clear — like a knowledgeable friend, not a scientist`;
 
-  const response = await fetch("https://api.anthropic.com/v1/messages", {
-    method: "POST",
-    headers: {
-      "Content-Type": "application/json",
-      "x-api-key": process.env.ANTHROPIC_API_KEY,
-      "anthropic-version": "2023-06-01"
-    },
-    body: JSON.stringify({
-      model: "claude-sonnet-4-20250514",
-      max_tokens: 1500,
-      system: systemPrompt,
-      messages: messages
-    })
-  });
+    console.log("API key present:", !!process.env.ANTHROPIC_API_KEY);
+    console.log("Messages count:", messages?.length);
 
-  const data = await response.json();
-  const text = data.content?.[0]?.text || "Sorry, something went wrong. Please try again.";
+    const response = await fetch("https://api.anthropic.com/v1/messages", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "x-api-key": process.env.ANTHROPIC_API_KEY,
+        "anthropic-version": "2023-06-01"
+      },
+      body: JSON.stringify({
+        model: "claude-sonnet-4-20250514",
+        max_tokens: 1500,
+        system: systemPrompt,
+        messages: messages
+      })
+    });
 
-  return {
-    statusCode: 200,
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ reply: text })
-  };
+    console.log("Anthropic status:", response.status);
+    const data = await response.json();
+    console.log("Anthropic response:", JSON.stringify(data));
+
+    if (!response.ok) {
+      return {
+        statusCode: 200,
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          reply: `Debug — API Error ${response.status}: ${data.error?.message || JSON.stringify(data)}`
+        })
+      };
+    }
+
+    const text = data.content?.[0]?.text || "Sorry, something went wrong. Please try again.";
+
+    return {
+      statusCode: 200,
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ reply: text })
+    };
+
+  } catch (err) {
+    console.error("Function error:", err);
+    return {
+      statusCode: 200,
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ reply: `Debug — Function error: ${err.message}` })
+    };
+  }
 };
 
 function getQuestionsRemaining(profile) {
