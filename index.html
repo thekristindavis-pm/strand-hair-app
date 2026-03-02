@@ -473,9 +473,10 @@
 
     // ── START CHAT ──
     async function startChat() {
-      showScreen('chat');
-      await sendToAI("Hello, I'm ready to start.");
-    }
+  showScreen('chat');
+  messages = [{ role: "user", content: "Hello, I'm ready to start my hair profile." }];
+  await sendToAI();
+}
 
     // ── HANDLE KEYBOARD ──
     function handleKey(e) {
@@ -568,16 +569,14 @@
       input.style.height = 'auto';
 
       addMessage('user', text);
-      messages.push({ role: 'user', content: text });
-
-      questionCount++;
-      updateProgress();
-
-      await sendToAI(text);
+     messages.push({ role: 'user', content: text });
+questionCount++;
+updateProgress();
+await sendToAI();
     }
 
     // ── SEND TO AI ──
-    async function sendToAI(userText) {
+    async function sendToAI() {
       document.getElementById('sendBtn').disabled = true;
       showTyping();
 
