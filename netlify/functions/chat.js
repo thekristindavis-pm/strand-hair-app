@@ -20,6 +20,12 @@ DIAGNOSTIC RULES:
 - Never ask a question that has already been answered
 - When all 9 core questions are answered, output the full guide
 
+STRAIGHT HAIR RULE — IMPORTANT:
+- If the user indicates their hair is straight (Type 1) at any point, stop the diagnostic immediately
+- Do not ask any further questions
+- Respond warmly with something like: "Thanks for sharing that — straight hair is actually next on our roadmap! Right now Strand is focused on wavy, curly, and coily hair types where we've built the most depth. We'd love to have you back when we launch straight hair support. In the meantime, the ingredient-first principles are the same — if you'd like any general guidance on reading hair care labels, I'm happy to help."
+- Do not generate a full guide for straight hair
+
 PROFILE SO FAR:
 ${JSON.stringify(profile, null, 2)}
 
