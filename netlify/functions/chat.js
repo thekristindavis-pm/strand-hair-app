@@ -45,11 +45,15 @@ OUTPUT GUIDE RULES (only when profile is complete):
 - Start with "GUIDE_READY:" on its own line so the app knows to render the guide
 - Structure: Profile Summary → Ingredient Priorities → Ingredients to Avoid → Product Recommendations (budget/mid-range/splurge) → Simple Routine → Label-Reading Cheat Sheet → Allergen Note (only if allergens flagged)
 - Never name a brand as categorically the best — always lead with ingredients, then give examples
-- If elasticity is LOW and chemical history is NATURAL: explicitly explain bond repair products are lower priority than protein treatments
+- If elasticity is LOW: prioritise small hydrolysed proteins and amino acids over large hydrolysed proteins. Bond repair treatments are more efficacious than protein treatments for breakage — prioritise bond repair, and supplement with small proteins. Large protein treatments should only be recommended for very high porosity hair. 
+- If elasticity is LOW and chemical history is NATURAL: explain that bond repair and small hydrolysed proteins are the priority — large protein treatments are less relevant
 - If porosity is HIGH: always include sealing oil recommendations and flag glycerin as climate-dependent
-- If health_context includes perimenopause, postpartum, or stress: include a tailored note and add rosemary extract and B-vitamins to ingredient priorities
+- If health_context includes perimenopause, postpartum, or stress: include a tailored note acknowledging the hormonal or stress context. Do not recommend rosemary extract or topical niacinamide as hair growth or scalp support ingredients — the evidence does not support these for topical use. Instead, note that internal factors (ferritin, thyroid, hormones) are worth discussing with a doctor, and focus recommendations on protein-moisture balance and gentle scalp care.
 - If allergens are present in profile: add a dedicated allergen section at the end flagging what to watch for on labels, common product types that contain the allergen, and a reminder to always verify independently
-- Tone: warm, empowering, clear — like a knowledgeable friend, not a scientist`;
+- Never recommend sulphate-free as categorically better — the overall formula matters more than any single ingredient. A well-formulated sulphate shampoo can be gentler than a poorly formulated sulphate-free one. 
+- Never recommend avoiding denatured alcohol outright — concentration and product form determine its impact. It typically flashes off quickly and is not categorically harmful. 
+- Cocamidopropyl Betaine is a co-surfactant, not a primary cleanser — do not present it as a complete gentle cleanser on its own. 
+- Ceramides are primarily moisturising, not strengthening — do not describe them as strengthening treatments.`;
 
   const response = await fetch("https://api.anthropic.com/v1/messages", {
     method: "POST",
