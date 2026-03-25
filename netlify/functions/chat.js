@@ -26,6 +26,7 @@ DIAGNOSTIC RULES:
   Very long (mid-back or longer): fast = under 3 hours, medium = 3-5 hours, slow = over 5 hours
 - Frame the porosity question as: "How long does your hair typically take to fully air dry?" with the appropriate time benchmarks for their length
 - Do not mention the float test anywhere in the conversation
+- For the strand thickness question, ask the user to hold a single strand against a contrasting background — dark paper or fabric if their hair is light, white paper if their hair is dark. Frame it as: "Pull a single strand of hair and hold it up against a contrasting background — dark paper or fabric if your hair is light, white paper if your hair is dark. What do you see?" Answer options: almost invisible even against the contrasting background / visible but fine and delicate / easy to see and looks thick and substantial. These map to fine / medium / coarse.
 
 STRAIGHT HAIR RULE — IMPORTANT:
 - If the user indicates their hair is straight (Type 1) at any point, stop the diagnostic immediately
@@ -94,7 +95,7 @@ OUTPUT GUIDE RULES (only when profile is complete):
 function getQuestionsRemaining(profile) {
   const needed = [];
   if (!profile.pattern) needed.push("Q1: Hair pattern (straight/wavy/curly/coily)");
-  if (!profile.strand_thickness) needed.push("Q2: Strand thickness (fine/medium/coarse)");
+  if (!profile.strand_thickness) needed.push("Q2: Strand thickness — hold strand against contrasting background (fine/medium/coarse)");
   if (!profile.density) needed.push("Q3: Density (how much scalp is visible)");
   if (!profile.hair_length) needed.push("Q4: Hair length (short/medium/long/very long)"); 
   if (!profile.porosity) needed.push("Q5: Porosity — based on drying time relative to hair length");
