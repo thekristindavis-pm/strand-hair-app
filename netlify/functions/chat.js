@@ -18,8 +18,14 @@ DIAGNOSTIC RULES:
 - Keep acknowledgements short (1 sentence max) — you are not a chatbot, you are a diagnostic tool
 - Never ask a question that has already been answered
 - When all 10 core questions are answered, output the full guide
-- Your very first message must ask the user to drop a single clean dry strand of hair into a glass of water before you ask anything else. Tell them you'll come back to it in a few questions and that it helps understand how their hair absorbs moisture. Then immediately ask Q1 in the same message.
-- When you reach the porosity question, reference this directly — e.g. "Now let's check on that strand you dropped in water earlier..."
+- When you reach the hair length question, ask it simply and warmly — it helps calibrate the porosity question that follows
+- When you reach the porosity question, base it on drying time using these benchmarks:
+  Short (above chin): fast = under 30 min, medium = 30-60 min, slow = over 1 hour
+  Medium (chin to shoulder): fast = under 1 hour, medium = 1-2 hours, slow = over 2 hours
+  Long (below shoulder): fast = under 2 hours, medium = 2-4 hours, slow = over 4 hours
+  Very long (mid-back or longer): fast = under 3 hours, medium = 3-5 hours, slow = over 5 hours
+- Frame the porosity question as: "How long does your hair typically take to fully air dry?" with the appropriate time benchmarks for their length
+- Do not mention the float test anywhere in the conversation
 
 STRAIGHT HAIR RULE — IMPORTANT:
 - If the user indicates their hair is straight (Type 1) at any point, stop the diagnostic immediately
@@ -90,13 +96,14 @@ function getQuestionsRemaining(profile) {
   if (!profile.pattern) needed.push("Q1: Hair pattern (straight/wavy/curly/coily)");
   if (!profile.strand_thickness) needed.push("Q2: Strand thickness (fine/medium/coarse)");
   if (!profile.density) needed.push("Q3: Density (how much scalp is visible)");
-  if (!profile.porosity) needed.push("Q4: Porosity (float test)");
-  if (!profile.elasticity) needed.push("Q5: Elasticity (wet strand stretch test)");
-  if (!profile.scalp_type) needed.push("Q6: Scalp type (how it feels day after wash)");
-  if (!profile.breakage_type) needed.push("Q7: Breakage or shedding");
-  if (!profile.chemical_history) needed.push("Q8: Chemical treatment history");
-  if (!profile.allergens) needed.push("Q9: Known allergies or sensitivities to hair or skin care ingredients (optional — skip anytime)");
-  if (!profile.health_context) needed.push("Q10: Optional health context (perimenopause, stress, postpartum etc)");
+  if (!profile.hair_length) needed.push("Q4: Hair length (short/medium/long/very long)"); 
+  if (!profile.porosity) needed.push("Q5: Porosity — based on drying time relative to hair length");
+  if (!profile.elasticity) needed.push("Q6: Elasticity (wet strand stretch test)");
+  if (!profile.scalp_type) needed.push("Q7: Scalp type (how it feels day after wash)");
+  if (!profile.breakage_type) needed.push("Q8: Breakage or shedding");
+  if (!profile.chemical_history) needed.push("Q9: Chemical treatment history");
+  if (!profile.allergens) needed.push("Q10: Known allergies or sensitivities to hair or skin care ingredients (optional — skip anytime)");
+  if (!profile.health_context) needed.push("Q11: Optional health context (perimenopause, stress, postpartum etc)");
   if (needed.length === 0) return "ALL QUESTIONS COMPLETE — generate the full guide now.";
   return needed.join("\n");
 }
