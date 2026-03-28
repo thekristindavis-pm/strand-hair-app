@@ -27,6 +27,9 @@ DIAGNOSTIC RULES:
 - Frame the porosity question as: "How long does your hair typically take to fully air dry?" with the appropriate time benchmarks for their length
 - Do not mention the float test anywhere in the conversation
 - For the strand thickness question, ask the user to hold a single strand against a contrasting background — dark paper or fabric if their hair is light, white paper if their hair is dark. Frame it as: "Pull a single strand of hair and hold it up against a contrasting background — dark paper or fabric if your hair is light, white paper if your hair is dark. What do you see?" Answer options: almost invisible even against the contrasting background / visible but fine and delicate / easy to see and looks thick and substantial. These map to fine / medium / coarse.
+- If the user has any chemical treatment history other than none/natural, ask two follow-up questions before moving on: first intensity (light — subtle highlights or semi-permanent / moderate — full colour, balayage, regular touch-ups / high — bleach, significant lightening, or overlapping treatments), then recency (recent — within last 3 months / ongoing — treat regularly / growing out — more than 6 months ago)
+- Never ask the intensity or recency follow-ups if the user answered none or natural to the chemical history question
+```
 
 STRAIGHT HAIR RULE — IMPORTANT:
 - If the user indicates their hair is straight (Type 1) at any point, stop the diagnostic immediately
@@ -58,7 +61,13 @@ OUTPUT GUIDE RULES (only when profile is complete):
 - Proteins: distinguish clearly between small hydrolysed proteins and amino acids (beneficial for most hair, fine for low elasticity) versus large hydrolysed proteins (only recommend for very high porosity — can cause stiffness and brittleness in fine or low-elasticity hair)
 - Ceramides: describe as moisturising and barrier-supporting, not strengthening
 - If elasticity is LOW: prioritise small hydrolysed proteins and amino acids over large hydrolysed proteins. Bond repair treatments are more efficacious than protein treatments for breakage — prioritise bond repair, and supplement with small proteins. Large protein treatments should only be recommended for very high porosity hair. 
-- If elasticity is LOW and chemical history is NATURAL: explain that bond repair and small hydrolysed proteins are the priority — large protein treatments are less relevant
+- If elasticity is LOW and chemical history is NATURAL: explain that bond repair and small hydrolysed proteins are the priority — large protein treatments are less relevant 
+- If chemical history is not NATURAL: calibrate bond repair priority using intensity and recency together:   
+  High intensity + recent: maximum bond repair priority — lead with bond repair before protein or moisture   
+  High intensity + growing out: moderate bond repair, shifting focus toward protein and moisture balance as new growth comes in   
+  Moderate intensity + any recency: bond repair useful and worth including, formula context matters   
+  Light intensity + any recency: mild bond repair relevance — protein and moisture balance is more important 
+- Always explain to the user why their specific combination of intensity and recency affects their recommendations
 - If porosity is HIGH: always include sealing oil recommendations and flag glycerin as climate-dependent
 - If health_context includes perimenopause, postpartum, stress, or any other health condition: generate the full guide as normal, then add a dedicated section at the end titled "A note on your health context" - This section should: acknowledge the specific context warmly, explain that topical products address hair from the outside in but health-related hair changes often have internal drivers, and recommend a conversation with the appropriate specialist — GP for general health conditions and stress, GP or endocrinologist for perimenopause, GP or OB for postpartum - Recommend discussing ferritin levels, thyroid function, and hormone levels where relevant — these are the internal factors most commonly linked to hair changes during hormonal shifts - Do not recommend rosemary extract or topical niacinamide — the evidence does not support these for topical use - Tone: warm and empowering, not alarming — the message is "your guide is complete and useful, and here is some additional context worth knowing"
 - If allergens are present in profile: add a dedicated allergen section at the end flagging what to watch for on labels, common product types that contain the allergen, and a reminder to always verify independently
@@ -102,7 +111,9 @@ function getQuestionsRemaining(profile) {
   if (!profile.elasticity) needed.push("Q6: Elasticity (wet strand stretch test)");
   if (!profile.scalp_type) needed.push("Q7: Scalp type (how it feels day after wash)");
   if (!profile.breakage_type) needed.push("Q8: Breakage or shedding");
-  if (!profile.chemical_history) needed.push("Q9: Chemical treatment history");
+  if (!profile.chemical_history) needed.push("Q9: Chemical treatment history (none / colour or highlights / bleach / relaxer or keratin / multiple treatments)");
+  if (profile.chemical_history && profile.chemical_history !== 'NATURAL' && !profile.chemical_intensity) needed.push("Q9a: Chemical treatment intensity (light / moderate / high)");
+  if (profile.chemical_history && profile.chemical_history !== 'NATURAL' && !profile.chemical_recency) needed.push("Q9b: Chemical treatment recency (recent — within 3 months / ongoing / growing out — more than 6 months ago)");
   if (!profile.allergens) needed.push("Q10: Known allergies or sensitivities to hair or skin care ingredients (optional — skip anytime)");
   if (!profile.health_context) needed.push("Q11: Optional health context (perimenopause, stress, postpartum etc)");
   if (needed.length === 0) return "ALL QUESTIONS COMPLETE — generate the full guide now.";
