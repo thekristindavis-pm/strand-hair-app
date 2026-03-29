@@ -496,27 +496,50 @@
     }
 
     // ── ADD MESSAGE TO UI ──
-    function addMessage(role, text) {
-      const container = document.getElementById('messages');
+   function addMessage(role, text) {
+  const container = document.getElementById('messages');
+  const msg = document.createElement('div');
+  msg.className = `msg ${role}`;
+  const avatar = document.createElement('div');
+  avatar.className = 'avatar';
+  avatar.textContent = role === 'assistant' ? '🧴' : '👤';
+  const bubble = document.createElement('div');
+  bubble.className = 'bubble';
 
-      const msg = document.createElement('div');
-      msg.className = `msg ${role}`;
+  if (role === 'assistant') {
+    const optionsMatch = text.match(/\[OPTIONS:\s*([^\]]+)\]/);
+    if (optionsMatch) {
+      const cleanText = text.replace(/\[OPTIONS:\s*[^\]]+\]/, '').trim();
+      bubble.innerHTML = formatText(cleanText);
 
-      const avatar = document.createElement('div');
-      avatar.className = 'avatar';
-      avatar.textContent = role === 'assistant' ? '🧴' : '👤';
-
-      const bubble = document.createElement('div');
-      bubble.className = 'bubble';
+      const optionsDiv = document.createElement('div');
+      optionsDiv.className = 'options-buttons';
+      const options = optionsMatch[1].split('|').map(o => o.trim());
+      options.forEach(option => {
+        const btn = document.createElement('button');
+        btn.className = 'option-btn';
+        btn.textContent = option;
+        btn.onclick = () => {
+          optionsDiv.remove();
+          document.getElementById('userInput').value = option;
+          sendMessage();
+        };
+        optionsDiv.appendChild(btn);
+      });
+      bubble.appendChild(optionsDiv);
+    } else {
       bubble.innerHTML = formatText(text);
-
-      msg.appendChild(avatar);
-      msg.appendChild(bubble);
-      container.appendChild(msg);
-      container.scrollTop = container.scrollHeight;
-
-      return msg;
     }
+  } else {
+    bubble.innerHTML = formatText(text);
+  }
+
+  msg.appendChild(avatar);
+  msg.appendChild(bubble);
+  container.appendChild(msg);
+  container.scrollTop = container.scrollHeight;
+  return msg;
+}
 
     // ── FORMAT TEXT (basic markdown) ──
     function formatText(text) {
