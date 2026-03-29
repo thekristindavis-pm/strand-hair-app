@@ -423,6 +423,62 @@
       .bubble { max-width: 88%; font-size: 14px; }
       #guide { padding: 20px 16px; }
     }
+
+    .rec-divider {
+  border-top: 2px solid #C8DCF0;
+  margin: 40px 0 32px 0;
+}
+ 
+.rec-header {
+  margin-bottom: 24px;
+}
+ 
+.rec-title {
+  font-size: 22px;
+  font-weight: 700;
+  color: #1A2E44;
+  margin-bottom: 4px;
+}
+ 
+.rec-subtitle {
+  font-size: 14px;
+  color: #2E6DA4;
+  font-style: italic;
+}
+ 
+.rec-loading {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 24px;
+  background: #EAF2FF;
+  border-radius: 12px;
+  color: #2E6DA4;
+  font-size: 15px;
+}
+ 
+.rec-loading-spinner {
+  width: 24px;
+  height: 24px;
+  border: 3px solid #C8DCF0;
+  border-top-color: #2E6DA4;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+  flex-shrink: 0;
+}
+ 
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+ 
+.rec-error {
+  padding: 20px;
+  background: #FFF5F5;
+  border: 1px solid #FED7D7;
+  border-radius: 12px;
+  color: #C53030;
+  font-size: 15px;
+}
   </style>
 </head>
 <body>
@@ -481,6 +537,18 @@
   <strong style="color: #1A2E44;">About these recommendations</strong><br>
   Strand's recommendations are based on cosmetic chemistry research and community-validated evidence from the wavy and curly hair community. They are not a substitute for professional advice. If you have a scalp condition, significant hair loss, or a health condition affecting your hair, we recommend speaking with a dermatologist or trichologist.
 </div>
+    <div class="guide-content" id="guideContent"></div>
+//
+//   <div id="recommendationsSection" style="display:none;">
+//     <div class="rec-divider"></div>
+//     <div class="rec-header">
+//       <div class="rec-title">Your Product Recommendations</div>
+//       <div class="rec-subtitle">Searched and selected for your specific profile</div>
+//     </div>
+//     <div id="recommendationsContent"></div>
+//   </div>
+//
+//   <div class="guide-actions">
 <div class="guide-actions">
   <button class="action-btn primary" onclick="window.print()">🖨 Save as PDF</button>
   <button class="action-btn secondary" onclick="startOver()">Start over</button>
@@ -697,7 +765,12 @@ await sendToAI();
 
     // ── RENDER GUIDE ──
     function renderGuide(text) {
-      document.getElementById('progressFill').style.width = '100%';
+  document.getElementById('guideContent').innerHTML = formatText(text);
+  showScreen('guide');
+ 
+  // Fire the recommendation agent concurrently
+  loadRecommendations();
+}
 
       // Convert markdown-style text to HTML
       let html = text
@@ -717,6 +790,39 @@ await sendToAI();
       showScreen('guide');
       window.scrollTo(0, 0);
     }
+
+    async function loadRecommendations() {
+  // Show loading state in recommendations section
+  const recSection = document.getElementById('recommendationsContent');
+  recSection.innerHTML = `
+    <div class="rec-loading">
+      <div class="rec-loading-spinner"></div>
+      <p>Finding the best products for your profile — searching current availability…</p>
+    </div>
+  `;
+  document.getElementById('recommendationsSection').style.display = 'block';
+ 
+  try {
+    const response = await fetch('/.netlify/functions/recommend', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ profile })
+    });
+ 
+    if (!response.ok) throw new Error('Recommendation fetch failed');
+ 
+    const data = await response.json();
+    recSection.innerHTML = formatText(data.reply);
+ 
+  } catch (err) {
+    recSection.innerHTML = `
+      <div class="rec-error">
+        <p>We weren't able to load product recommendations right now. Please refresh the page and try again.</p>
+      </div>
+    `;
+    console.error('Recommendation error:', err);
+  }
+}
 
     // ── START OVER ──
     function startOver() {
