@@ -96,8 +96,17 @@ OUTPUT GUIDE RULES (only when profile is complete):
     })
   });
 
-  const data = await response.json();
-  const text = data.content?.[0]?.text || "Sorry, something went wrong. Please try again.";
+  if (!response.ok) {
+  const errorBody = await response.text();
+  console.error('Anthropic API error:', response.status, errorBody);
+  return {
+    statusCode: 502,
+    body: JSON.stringify({ error: `API error: ${response.status}`, detail: errorBody })
+  };
+}
+
+const data = await response.json();
+const text = data.content?.[0]?.text || "Sorry, something went wrong. Please try again.";
 
   return {
     statusCode: 200,
