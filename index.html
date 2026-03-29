@@ -764,32 +764,26 @@ await sendToAI();
     }
 
     // ── RENDER GUIDE ──
-    function renderGuide(text) {
-  document.getElementById('guideContent').innerHTML = formatText(text);
+  function renderGuide(text) {
+  // Convert markdown-style text to HTML
+  let html = text
+    .replace(/^## (.+)$/gm, '<h2>$1</h2>')
+    .replace(/^### (.+)$/gm, '<h3>$1</h3>')
+    .replace(/^# (.+)$/gm, '<h2>$1</h2>')
+    .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
+    .replace(/\*(.*?)\*/g, '<em>$1</em>')
+    .replace(/^- (.+)$/gm, '<li>$1</li>')
+    .replace(/(<li>.*<\/li>)/gs, '<ul>$1</ul>')
+    .replace(/\n\n/g, '</p><p>')
+    .replace(/\n/g, '<br>');
+  html = '<p>' + html + '</p>';
+  document.getElementById('guideContent').innerHTML = html;
   showScreen('guide');
- 
-  // Fire the recommendation agent concurrently
+  window.scrollTo(0, 0);
+
+  // Fire recommendation agent concurrently
   loadRecommendations();
 }
-
-      // Convert markdown-style text to HTML
-      let html = text
-        .replace(/^## (.+)$/gm, '<h2>$1</h2>')
-        .replace(/^### (.+)$/gm, '<h3>$1</h3>')
-        .replace(/^# (.+)$/gm, '<h2>$1</h2>')
-        .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
-        .replace(/\*(.*?)\*/g, '<em>$1</em>')
-        .replace(/^- (.+)$/gm, '<li>$1</li>')
-        .replace(/(<li>.*<\/li>)/gs, '<ul>$1</ul>')
-        .replace(/\n\n/g, '</p><p>')
-        .replace(/\n/g, '<br>');
-
-      html = '<p>' + html + '</p>';
-
-      document.getElementById('guideContent').innerHTML = html;
-      showScreen('guide');
-      window.scrollTo(0, 0);
-    }
 
     async function loadRecommendations() {
   // Show loading state in recommendations section
