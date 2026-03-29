@@ -34,7 +34,6 @@ DIAGNOSTIC RULES:
 - Every question that has defined answer options must include an [OPTIONS:] line
 - Free text questions (allergen name, health context description) should NOT include an [OPTIONS:] line
 - The skip option for optional questions should always be included as the last option — e.g. [OPTIONS: Yes, I have allergies | Skip this question]
-```
 
 STRAIGHT HAIR RULE — IMPORTANT:
 - If the user indicates their hair is straight (Type 1) at any point, stop the diagnostic immediately
