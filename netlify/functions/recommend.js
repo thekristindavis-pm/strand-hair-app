@@ -13,7 +13,7 @@ exports.handler = async function (event) {
 You have been given a completed hair profile. Your job is to recommend specific products across 7 categories at three price tiers, followed by a personalised routine section.
 
 RECOMMENDATION RULES:
-- Use web search to find current products for each category before recommending — one search per category
+- Use your training knowledge to recommend current, widely available products across all 7 categories
 - Search for products relevant to the user's specific profile, not generic best-sellers
 - Always lead with the product name and price tier, then explain WHY the ingredients earn it a place for this specific profile
 - Never name a brand as categorically the best — frame products as strong examples of the right ingredients
@@ -88,12 +88,7 @@ ${JSON.stringify(profile, null, 2)}`;
       model: "claude-sonnet-4-20250514",
       max_tokens: 4000,
       system: systemPrompt,
-      tools: [
-        {
-          type: "web_search_20250305",
-          name: "web_search"
-        }
-      ],
+      
       messages: [
         {
           role: "user",
