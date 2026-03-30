@@ -554,12 +554,12 @@
 </div>
   </div>
 
-  <script>
+<script>
     // ── STATE ──
     let messages = [];
     let profile = {};
     let questionCount = 0;
-    const TOTAL_QUESTIONS = 9;
+    const TOTAL_QUESTIONS = 11;
 
     // ── SCREEN MANAGEMENT ──
     function showScreen(id) {
@@ -569,10 +569,10 @@
 
     // ── START CHAT ──
     async function startChat() {
-  showScreen('chat');
-  messages = [{ role: "user", content: "Hello, I'm ready to start my hair profile." }];
-  await sendToAI();
-}
+      showScreen('chat');
+      messages = [{ role: "user", content: "Hello, I'm ready to start my hair profile." }];
+      await sendToAI();
+    }
 
     // ── HANDLE KEYBOARD ──
     function handleKey(e) {
@@ -588,52 +588,51 @@
     }
 
     // ── ADD MESSAGE TO UI ──
-   function addMessage(role, text) {
-  const container = document.getElementById('messages');
-  const msg = document.createElement('div');
-  msg.className = `msg ${role}`;
-  const avatar = document.createElement('div');
-  avatar.className = 'avatar';
-  avatar.textContent = role === 'assistant' ? '🧴' : '👤';
-  const bubble = document.createElement('div');
-  bubble.className = 'bubble';
+    function addMessage(role, text) {
+      const container = document.getElementById('messages');
+      const msg = document.createElement('div');
+      msg.className = `msg ${role}`;
+      const avatar = document.createElement('div');
+      avatar.className = 'avatar';
+      avatar.textContent = role === 'assistant' ? '🧴' : '👤';
+      const bubble = document.createElement('div');
+      bubble.className = 'bubble';
 
-  if (role === 'assistant') {
-    const optionsMatch = text.match(/\[OPTIONS:\s*([^\]]+)\]/);
-    if (optionsMatch) {
-      const cleanText = text.replace(/\[OPTIONS:\s*[^\]]+\]/, '').trim();
-      bubble.innerHTML = formatText(cleanText);
+      if (role === 'assistant') {
+        const optionsMatch = text.match(/\[OPTIONS:\s*([^\]]+)\]/);
+        if (optionsMatch) {
+          const cleanText = text.replace(/\[OPTIONS:\s*[^\]]+\]/, '').trim();
+          bubble.innerHTML = formatText(cleanText);
+          const optionsDiv = document.createElement('div');
+          optionsDiv.className = 'options-buttons';
+          const options = optionsMatch[1].split('|').map(o => o.trim());
+          options.forEach(option => {
+            const btn = document.createElement('button');
+            btn.className = 'option-btn';
+            btn.textContent = option;
+            btn.onclick = () => {
+              optionsDiv.remove();
+              document.getElementById('userInput').value = option;
+              sendMessage();
+            };
+            optionsDiv.appendChild(btn);
+          });
+          bubble.appendChild(optionsDiv);
+        } else {
+          bubble.innerHTML = formatText(text);
+        }
+      } else {
+        bubble.innerHTML = formatText(text);
+      }
 
-      const optionsDiv = document.createElement('div');
-      optionsDiv.className = 'options-buttons';
-      const options = optionsMatch[1].split('|').map(o => o.trim());
-      options.forEach(option => {
-        const btn = document.createElement('button');
-        btn.className = 'option-btn';
-        btn.textContent = option;
-        btn.onclick = () => {
-          optionsDiv.remove();
-          document.getElementById('userInput').value = option;
-          sendMessage();
-        };
-        optionsDiv.appendChild(btn);
-      });
-      bubble.appendChild(optionsDiv);
-    } else {
-      bubble.innerHTML = formatText(text);
+      msg.appendChild(avatar);
+      msg.appendChild(bubble);
+      container.appendChild(msg);
+      container.scrollTop = container.scrollHeight;
+      return msg;
     }
-  } else {
-    bubble.innerHTML = formatText(text);
-  }
 
-  msg.appendChild(avatar);
-  msg.appendChild(bubble);
-  container.appendChild(msg);
-  container.scrollTop = container.scrollHeight;
-  return msg;
-}
-
-    // ── FORMAT TEXT (basic markdown) ──
+    // ── FORMAT TEXT ──
     function formatText(text) {
       return text
         .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
@@ -648,15 +647,12 @@
       const msg = document.createElement('div');
       msg.className = 'msg assistant';
       msg.id = 'typing-indicator';
-
       const avatar = document.createElement('div');
       avatar.className = 'avatar';
       avatar.textContent = '🧴';
-
       const bubble = document.createElement('div');
       bubble.className = 'bubble';
       bubble.innerHTML = '<div class="typing"><span></span><span></span><span></span></div>';
-
       msg.appendChild(avatar);
       msg.appendChild(bubble);
       container.appendChild(msg);
@@ -683,15 +679,13 @@
       const input = document.getElementById('userInput');
       const text = input.value.trim();
       if (!text) return;
-
       input.value = '';
       input.style.height = 'auto';
-
       addMessage('user', text);
-     messages.push({ role: 'user', content: text });
-questionCount++;
-updateProgress();
-await sendToAI();
+      messages.push({ role: 'user', content: text });
+      questionCount++;
+      updateProgress();
+      await sendToAI();
     }
 
     // ── SEND TO AI ──
@@ -710,106 +704,91 @@ await sendToAI();
         hideTyping();
 
         const reply = data.reply;
+        const cleanReply = reply.replace(/\[PROFILE:[^\]]+\]/g, '').trim();
 
-        // Check if guide is ready
-       // Strip profile tag from display
-const cleanReply = reply.replace(/\[PROFILE:[^\]]+\]/g, '').trim();
+        extractProfileUpdates(reply);
 
-if (cleanReply.includes('GUIDE_READY:')) {
-  const guideText = cleanReply.replace('GUIDE_READY:', '').trim();
-  renderGuide(guideText);
-} else {
-  addMessage('assistant', cleanReply);
-  messages.push({ role: 'assistant', content: cleanReply });
-}
+        if (cleanReply.includes('GUIDE_READY:')) {
+          const guideText = cleanReply.replace('GUIDE_READY:', '').trim();
+          renderGuide(guideText);
+        } else {
+          addMessage('assistant', cleanReply);
+          messages.push({ role: 'assistant', content: cleanReply });
+        }
 
-          // Extract any profile updates from AI response
-function extractProfileUpdates(reply) {
-  // Structured profile tag — reliable
-  const profileMatch = reply.match(/\[PROFILE:\s*({[^}]+})\]/);
-  if (profileMatch) {
-    try {
-      const update = JSON.parse(profileMatch[1]);
-      Object.assign(profile, update);
-    } catch(e) {
-      console.error('Profile parse error:', e);
-    }
-  }
-}
+      } catch (err) {
+        hideTyping();
+        addMessage('assistant', 'Something went wrong — please try sending your answer again.');
+        console.error(err);
+      }
 
       document.getElementById('sendBtn').disabled = false;
     }
 
     // ── EXTRACT PROFILE UPDATES ──
-    // The AI naturally captures profile data through conversation
-    // This is a lightweight heuristic — the AI prompt handles the heavy lifting
     function extractProfileUpdates(reply) {
-  // First try structured profile tag — reliable
-  const profileMatch = reply.match(/\[PROFILE:\s*({[^}]+})\]/);
-  if (profileMatch) {
-    try {
-      const update = JSON.parse(profileMatch[1]);
-      Object.assign(profile, update);
-    } catch(e) {
-      console.error('Profile parse error:', e);
+      const profileMatch = reply.match(/\[PROFILE:\s*({[^}]+})\]/);
+      if (profileMatch) {
+        try {
+          const update = JSON.parse(profileMatch[1]);
+          Object.assign(profile, update);
+        } catch(e) {
+          console.error('Profile parse error:', e);
+        }
+      }
     }
-  }
-}
 
     // ── RENDER GUIDE ──
-  function renderGuide(text) {
-  // Convert markdown-style text to HTML
-  let html = text
-    .replace(/^## (.+)$/gm, '<h2>$1</h2>')
-    .replace(/^### (.+)$/gm, '<h3>$1</h3>')
-    .replace(/^# (.+)$/gm, '<h2>$1</h2>')
-    .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
-    .replace(/\*(.*?)\*/g, '<em>$1</em>')
-    .replace(/^- (.+)$/gm, '<li>$1</li>')
-    .replace(/(<li>.*<\/li>)/gs, '<ul>$1</ul>')
-    .replace(/\n\n/g, '</p><p>')
-    .replace(/\n/g, '<br>');
-  html = '<p>' + html + '</p>';
-  document.getElementById('guideContent').innerHTML = html;
-  showScreen('guide');
-  window.scrollTo(0, 0);
+    function renderGuide(text) {
+      let html = text
+        .replace(/^## (.+)$/gm, '<h2>$1</h2>')
+        .replace(/^### (.+)$/gm, '<h3>$1</h3>')
+        .replace(/^# (.+)$/gm, '<h2>$1</h2>')
+        .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
+        .replace(/\*(.*?)\*/g, '<em>$1</em>')
+        .replace(/^- (.+)$/gm, '<li>$1</li>')
+        .replace(/(<li>.*<\/li>)/gs, '<ul>$1</ul>')
+        .replace(/\n\n/g, '</p><p>')
+        .replace(/\n/g, '<br>');
+      html = '<p>' + html + '</p>';
+      document.getElementById('guideContent').innerHTML = html;
+      showScreen('guide');
+      window.scrollTo(0, 0);
+      loadRecommendations();
+    }
 
-  // Fire recommendation agent concurrently
-  loadRecommendations();
-}
-
+    // ── LOAD RECOMMENDATIONS ──
     async function loadRecommendations() {
-  // Show loading state in recommendations section
-  const recSection = document.getElementById('recommendationsContent');
-  recSection.innerHTML = `
-    <div class="rec-loading">
-      <div class="rec-loading-spinner"></div>
-      <p>Finding the best products for your profile — searching current availability…</p>
-    </div>
-  `;
-  document.getElementById('recommendationsSection').style.display = 'block';
- 
-  try {
-    const response = await fetch('/.netlify/functions/recommend', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ profile })
-    });
- 
-    if (!response.ok) throw new Error('Recommendation fetch failed');
- 
-    const data = await response.json();
-    recSection.innerHTML = formatText(data.reply);
- 
-  } catch (err) {
-    recSection.innerHTML = `
-      <div class="rec-error">
-        <p>We weren't able to load product recommendations right now. Please refresh the page and try again.</p>
-      </div>
-    `;
-    console.error('Recommendation error:', err);
-  }
-}
+      const recSection = document.getElementById('recommendationsContent');
+      recSection.innerHTML = `
+        <div class="rec-loading">
+          <div class="rec-loading-spinner"></div>
+          <p>Finding the best products for your profile — searching current availability…</p>
+        </div>
+      `;
+      document.getElementById('recommendationsSection').style.display = 'block';
+
+      try {
+        const response = await fetch('/.netlify/functions/recommend', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ profile })
+        });
+
+        if (!response.ok) throw new Error('Recommendation fetch failed');
+
+        const data = await response.json();
+        recSection.innerHTML = formatText(data.reply);
+
+      } catch (err) {
+        recSection.innerHTML = `
+          <div class="rec-error">
+            <p>We weren't able to load product recommendations right now. Please refresh the page and try again.</p>
+          </div>
+        `;
+        console.error('Recommendation error:', err);
+      }
+    }
 
     // ── START OVER ──
     function startOver() {
@@ -818,6 +797,7 @@ function extractProfileUpdates(reply) {
       questionCount = 0;
       document.getElementById('messages').innerHTML = '';
       document.getElementById('progressFill').style.width = '0%';
+      document.getElementById('recommendationsSection').style.display = 'none';
       showScreen('welcome');
     }
   </script>
