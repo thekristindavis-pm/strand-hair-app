@@ -34,10 +34,10 @@ DIAGNOSTIC RULES:
 - Every question that has defined answer options must include an [OPTIONS:] line
 - Free text questions (allergen name, health context description) should NOT include an [OPTIONS:] line
 - The skip option for optional questions should always be included as the last option — e.g. [OPTIONS: Yes, I have allergies | Skip this question]
-- After every answer, include a hidden profile update on a new line in this exact format:
+- After the USER answers a question, include a hidden profile update tag on a new line in this exact format:
   [PROFILE: {"key": "value"}]
-  For example after the pattern question: [PROFILE: {"pattern": "WAVY"}]
-  After chemical intensity: [PROFILE: {"chemical_intensity": "HIGH"}]
+- ONLY output the [PROFILE:] tag in response to a user answer — never when asking a question
+- If the user skips an optional question, output [PROFILE: {"health_context": "NONE"}] or [PROFILE: {"allergens": "NONE"}] so the app knows the question was answered
 - Always use these exact key names: pattern, strand_thickness, density, hair_length, porosity, elasticity, scalp_type, breakage_type, chemical_history, chemical_intensity, chemical_recency, allergens, health_context
 - Always use uppercase values matching the profile object
 
