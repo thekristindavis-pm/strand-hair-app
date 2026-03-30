@@ -724,12 +724,18 @@ if (cleanReply.includes('GUIDE_READY:')) {
 }
 
           // Extract any profile updates from AI response
-          extractProfileUpdates(reply);
-      } catch (err) {
-        hideTyping();
-        addMessage('assistant', 'Something went wrong — please try sending your answer again.');
-        console.error(err);
-      }
+function extractProfileUpdates(reply) {
+  // Structured profile tag — reliable
+  const profileMatch = reply.match(/\[PROFILE:\s*({[^}]+})\]/);
+  if (profileMatch) {
+    try {
+      const update = JSON.parse(profileMatch[1]);
+      Object.assign(profile, update);
+    } catch(e) {
+      console.error('Profile parse error:', e);
+    }
+  }
+}
 
       document.getElementById('sendBtn').disabled = false;
     }
@@ -748,20 +754,6 @@ if (cleanReply.includes('GUIDE_READY:')) {
       console.error('Profile parse error:', e);
     }
   }
-
-  // Fallback keyword matching for anything not caught by tag
-  const r = reply.toLowerCase();
-  if (r.includes('wavy') && !profile.pattern) profile.pattern = 'WAVY';
-  if (r.includes('curly') && !profile.pattern) profile.pattern = 'CURLY';
-  if (r.includes('coily') && !profile.pattern) profile.pattern = 'COILY';
-  if (r.includes('straight') && !profile.pattern) profile.pattern = 'STRAIGHT';
-  if (r.includes('fine hair') && !profile.strand_thickness) profile.strand_thickness = 'FINE';
-  if (r.includes('medium strand') && !profile.strand_thickness) profile.strand_thickness = 'MEDIUM';
-  if (r.includes('coarse') && !profile.strand_thickness) profile.strand_thickness = 'COARSE';
-  if (r.includes('low porosity') && !profile.porosity) profile.porosity = 'LOW';
-  if (r.includes('medium porosity') && !profile.porosity) profile.porosity = 'MEDIUM';
-  if (r.includes('high porosity') && !profile.porosity) profile.porosity = 'HIGH';
-  if (r.includes('low elasticity') && !profile.elasticity) profile.elasticity = 'LOW';
 }
 
     // ── RENDER GUIDE ──
