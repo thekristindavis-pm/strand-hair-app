@@ -735,32 +735,34 @@ await sendToAI();
     // The AI naturally captures profile data through conversation
     // This is a lightweight heuristic — the AI prompt handles the heavy lifting
     function extractProfileUpdates(reply) {
-      const r = reply.toLowerCase();
-
-      // Pattern
-      if (r.includes('wavy') && !profile.pattern) profile.pattern = 'WAVY';
-      if (r.includes('curly') && !profile.pattern) profile.pattern = 'CURLY';
-      if (r.includes('coily') && !profile.pattern) profile.pattern = 'COILY';
-      if (r.includes('straight') && !profile.pattern) profile.pattern = 'STRAIGHT';
-
-      // Thickness
-      if (r.includes('fine hair') && !profile.strand_thickness) profile.strand_thickness = 'FINE';
-      if (r.includes('medium strand') && !profile.strand_thickness) profile.strand_thickness = 'MEDIUM';
-      if (r.includes('coarse') && !profile.strand_thickness) profile.strand_thickness = 'COARSE';
-
-      // Porosity
-      if (r.includes('low porosity') && !profile.porosity) profile.porosity = 'LOW';
-      if (r.includes('medium porosity') && !profile.porosity) profile.porosity = 'MEDIUM';
-      if (r.includes('high porosity') && !profile.porosity) profile.porosity = 'HIGH';
-
-      // Elasticity
-      if (r.includes('low elasticity') && !profile.elasticity) profile.elasticity = 'LOW';
-
-      // Health
-      if (r.includes('perimenopause') && !profile.health_context) profile.health_context = 'PERIMENOPAUSE';
-      if (r.includes('postpartum') && !profile.health_context) profile.health_context = 'POSTPARTUM';
-      if (r.includes('stress') && !profile.health_context) profile.health_context = 'STRESS';
+  // First try structured profile tag — reliable
+  const profileMatch = reply.match(/\[PROFILE:\s*({[^}]+})\]/);
+  if (profileMatch) {
+    try {
+      const update = JSON.parse(profileMatch[1]);
+      Object.assign(profile, update);
+    } catch(e) {
+      console.error('Profile parse error:', e);
     }
+  }
+
+  // Fallback keyword matching for anything not caught by tag
+  const r = reply.toLowerCase();
+  if (r.includes('wavy') && !profile.pattern) profile.pattern = 'WAVY';
+  if (r.includes('curly') && !profile.pattern) profile.pattern = 'CURLY';
+  if (r.includes('coily') && !profile.pattern) profile.pattern = 'COILY';
+  if (r.includes('straight') && !profile.pattern) profile.pattern = 'STRAIGHT';
+  if (r.includes('fine hair') && !profile.strand_thickness) profile.strand_thickness = 'FINE';
+  if (r.includes('medium strand') && !profile.strand_thickness) profile.strand_thickness = 'MEDIUM';
+  if (r.includes('coarse') && !profile.strand_thickness) profile.strand_thickness = 'COARSE';
+  if (r.includes('low porosity') && !profile.porosity) profile.porosity = 'LOW';
+  if (r.includes('medium porosity') && !profile.porosity) profile.porosity = 'MEDIUM';
+  if (r.includes('high porosity') && !profile.porosity) profile.porosity = 'HIGH';
+  if (r.includes('low elasticity') && !profile.elasticity) profile.elasticity = 'LOW';
+  if (r.includes('perimenopause') && !profile.health_context) profile.health_context = 'PERIMENOPAUSE';
+  if (r.includes('postpartum') && !profile.health_context) profile.health_context = 'POSTPARTUM';
+  if (r.includes('stress') && !profile.health_context) profile.health_context = 'STRESS';
+}
 
     // ── RENDER GUIDE ──
   function renderGuide(text) {
