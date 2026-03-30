@@ -762,9 +762,6 @@ if (cleanReply.includes('GUIDE_READY:')) {
   if (r.includes('medium porosity') && !profile.porosity) profile.porosity = 'MEDIUM';
   if (r.includes('high porosity') && !profile.porosity) profile.porosity = 'HIGH';
   if (r.includes('low elasticity') && !profile.elasticity) profile.elasticity = 'LOW';
-  if (r.includes('perimenopause') && !profile.health_context) profile.health_context = 'PERIMENOPAUSE';
-  if (r.includes('postpartum') && !profile.health_context) profile.health_context = 'POSTPARTUM';
-  if (r.includes('stress') && !profile.health_context) profile.health_context = 'STRESS';
 }
 
     // ── RENDER GUIDE ──
