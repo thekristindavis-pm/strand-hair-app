@@ -725,7 +725,6 @@ if (cleanReply.includes('GUIDE_READY:')) {
 
           // Extract any profile updates from AI response
           extractProfileUpdates(reply);
-        }
       } catch (err) {
         hideTyping();
         addMessage('assistant', 'Something went wrong — please try sending your answer again.');
