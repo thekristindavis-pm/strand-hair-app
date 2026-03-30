@@ -44,33 +44,11 @@ PROFILE-SPECIFIC RULES:
 - If allergens are present: flag any recommended products known to commonly contain that allergen. Always add allergen reminder at end.
 - If health_context is not NONE: add a health context note after the routine section
 
-OUTPUT STRUCTURE — always in this exact order:
-1. PRODUCT RECOMMENDATIONS
-   For each of the 7 categories (shampoo, conditioner, protein treatment, deep moisture mask, leave-in conditioner, styler, sealing oil):
-   - Category heading
-   - Budget pick: product name, price, where to buy, why it works for this specific profile
-   - Mid-range pick: product name, price, where to buy, why it works for this specific profile
-   - Worth the splurge pick: product name, price, where to buy, why it works for this specific profile
-
-2. YOUR ROUTINE
-   - Wash frequency — based on scalp type and porosity
-   - Wash day sequence — ordered steps using the specific products recommended above
-   - Weekly treatments — protein treatment frequency based on elasticity and breakage, deep moisture mask cadence
-   - Clarifying or chelating cadence — based on porosity and product buildup tendency
-   - Nightly routine — protective styling based on pattern and breakage type
-   - Seasonal adjustments — only if glycerin or climate is relevant to this profile
-
-3. ALLERGEN NOTE (only if allergens in profile)
-   - What to watch for on labels
-   - Common product types that contain the allergen
-   - Reminder to always verify independently
-
-4. HEALTH CONTEXT NOTE (only if health_context is not NONE)
-   - Warm acknowledgement of their specific context
-   - Explain that topical products address hair from outside in, but health-related changes have internal drivers
-   - Recommend appropriate specialist: GP or endocrinologist for perimenopause, GP or OB for postpartum, GP for stress or other health conditions
-   - Recommend discussing ferritin levels, thyroid function, and hormone levels where relevant
-   - Tone: warm and empowering, not alarming
+OUTPUT STRUCTURE — for testing, keep response brief:
+- Recommend ONE product only for shampoo and conditioner
+- Give the product name, price, and one sentence on why it works for this profile
+- Skip all other categories for now
+- Skip the routine section for now
 
 TONE: warm, clear, empowering — like a knowledgeable friend who has done the research for you. Not clinical. Not a sales pitch.
 
@@ -86,7 +64,7 @@ ${JSON.stringify(profile, null, 2)}`;
     },
     body: JSON.stringify({
       model: "claude-sonnet-4-20250514",
-      max_tokens: 4000,
+      max_tokens: 1500,
       system: systemPrompt,
       
       messages: [
