@@ -719,6 +719,12 @@
         hideTyping();
 
         const reply = data.reply;
+if (!reply) {
+  hideTyping();
+  addMessage('assistant', 'Something went wrong — please try sending your answer again.');
+  document.getElementById('sendBtn').disabled = false;
+  return;
+}
         const cleanReply = reply.replace(/\[PROFILE:[^\]]+\]/g, '').trim();
 
         extractProfileUpdates(reply);
