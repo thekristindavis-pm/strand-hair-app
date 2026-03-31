@@ -37,7 +37,7 @@ PROFILE-SPECIFIC RULES:
 
 OUTPUT STRUCTURE — always in this exact order:
 
-For each of these 3 categories (leave-in conditioner, styler, sealing oil):
+For each of these 3 categories (protein treatment, deep moisture mask):
 - Category heading
 - Budget pick (under $15): product name, approximate price, where to buy, why it works for this specific profile based on ingredients
 - Mid-range pick ($15-$30): product name, approximate price, where to buy, why it works for this specific profile based on ingredients
