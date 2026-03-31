@@ -1,6 +1,3 @@
-exports.config = {
-  timeout: 26
-};
 exports.handler = async function (event) {
   if (event.httpMethod !== "POST") {
     return { statusCode: 405, body: "Method Not Allowed" };
@@ -47,12 +44,11 @@ PROFILE-SPECIFIC RULES:
 OUTPUT STRUCTURE — always in this exact order:
 
 1. PRODUCT RECOMMENDATIONS
-   For each of the 7 categories (shampoo, conditioner, protein treatment, deep moisture mask, leave-in conditioner, styler, sealing oil):
+   For each of these 4 categories (shampoo, conditioner, protein treatment, deep moisture mask):
    - Category heading
-   - Budget pick (under $15): product name, approximate price, where to buy, why it works for this specific profile based on ingredients
-   - Mid-range pick ($15-$30): product name, approximate price, where to buy, why it works for this specific profile based on ingredients
-   - Worth the splurge pick ($30+): product name, approximate price, where to buy, why it works for this specific profile based on ingredients
-
+   - Budget pick (under $15): product name, approximate price, where to buy, why it works for this specific profile
+   - Mid-range pick ($15-$30): product name, approximate price, where to buy, why it works for this specific profile
+   - Worth the splurge pick ($30+): product name, approximate price, where to buy, why it works for this specific profile
 
 TONE: warm, clear, empowering — like a knowledgeable friend who has done the research for you. Not clinical. Not a sales pitch.
 
@@ -68,13 +64,13 @@ ${JSON.stringify(profile, null, 2)}`;
     },
     body: JSON.stringify({
       model: "claude-sonnet-4-20250514",
-      max_tokens: 2000,
+      max_tokens: 1500,
       system: systemPrompt,
       
       messages: [
         {
           role: "user",
-          content: "Please generate my personalised product recommendations and routine based on my hair profile."
+          content: "Please generate my personalised product recommendations based on my hair profile."
         }
       ]
     })
