@@ -44,12 +44,11 @@ PROFILE-SPECIFIC RULES:
 
 OUTPUT STRUCTURE — always in this exact order:
 
-1. PRODUCT RECOMMENDATIONS
-   For each of these 4 categories (shampoo, conditioner, protein treatment, deep moisture mask):
-   - Category heading
-   - Budget pick (under $15): product name, approximate price, where to buy, why it works for this specific profile
-   - Mid-range pick ($15-$30): product name, approximate price, where to buy, why it works for this specific profile
-   - Worth the splurge pick ($30+): product name, approximate price, where to buy, why it works for this specific profile
+For each of these 2 categories (shampoo, conditioner):
+- Category heading
+- Budget pick (under $15): product name, approximate price, where to buy, why it works for this specific profile
+- Mid-range pick ($15-$30): product name, approximate price, where to buy, why it works for this specific profile
+- Worth the splurge pick ($30+): product name, approximate price, where to buy, why it works for this specific profile
 
 TONE: warm, clear, empowering — like a knowledgeable friend who has done the research for you. Not clinical. Not a sales pitch.
 
