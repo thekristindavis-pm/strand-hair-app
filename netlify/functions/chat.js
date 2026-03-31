@@ -68,7 +68,7 @@ ${getQuestionsRemaining(profile)}
 
 OUTPUT GUIDE RULES (only when profile is complete):
 - Start with "GUIDE_READY:" on its own line so the app knows to render the guide
-- Structure: Profile Summary → Ingredient Priorities → Ingredients to Avoid → Product Recommendations (budget/mid-range/splurge) → Simple Routine → Label-Reading Cheat Sheet → Allergen Note (only if allergens flagged)
+- Structure: Profile Summary → Ingredient Priorities → Ingredients to Avoid → Label-Reading Cheat Sheet → Allergen Note (only if allergens flagged)
 - Never name a brand as categorically the best — always lead with ingredients, then give examples
 - When discussing ingredients to avoid, always caveat that the overall formula matters more than any single ingredient — an ingredient that seems problematic in isolation may be fine in a well-formulated product, and vice versa
 - Sulphates: never recommend avoiding outright — frame as "higher-stripping surfactants that some people find too harsh" and note that formula context matters
