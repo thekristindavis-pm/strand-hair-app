@@ -546,6 +546,7 @@
   </div>
   <div id="recommendationsContent"></div>
   <div id="recommendations2Content"></div>
+  <div id="recommendations3Content"></div>
 </div>
  
 <div id="routineSection" style="display:none;">
@@ -777,6 +778,7 @@ if (!reply) {
       window.scrollTo(0, 0);
      loadRecommendations();
   loadRecommendations2();
+  loadRecommendations3();
   loadRoutine();
 }
 
@@ -812,6 +814,68 @@ if (!reply) {
         console.error('Recommendation error:', err);
       }
     }
+
+  async function loadRecommendations2() {
+  const rec2Section = document.getElementById('recommendations2Content');
+  rec2Section.innerHTML = `
+    <div class="rec-loading">
+      <div class="rec-loading-spinner"></div>
+      <p>Finding conditioning and treatment products for your profile…</p>
+    </div>
+  `;
+ 
+  try {
+    const response = await fetch('/.netlify/functions/recommend2', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ profile })
+    });
+ 
+    if (!response.ok) throw new Error('Recommendation 2 fetch failed');
+ 
+    const data = await response.json();
+    rec2Section.innerHTML = formatText(data.reply);
+ 
+  } catch (err) {
+    rec2Section.innerHTML = `
+      <div class="rec-error">
+        <p>We weren't able to load styling product recommendations right now. Please refresh the page and try again.</p>
+      </div>
+    `;
+    console.error('Recommendation 2 error:', err);
+  }
+}
+  async function loadRecommendations3() {
+  const rec3Section = document.getElementById('recommendations3Content');
+  rec3Section.innerHTML = `
+    <div class="rec-loading">
+      <div class="rec-loading-spinner"></div>
+      <p>Finding your styling and finishing products…</p>
+    </div>
+  `;
+
+  try {
+    const response = await fetch('/.netlify/functions/recommend3', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ profile })
+    });
+
+    if (!response.ok) throw new Error('Recommendation 3 fetch failed');
+
+    const data = await response.json();
+    rec3Section.innerHTML = formatText(data.reply);
+
+  } catch (err) {
+    rec3Section.innerHTML = `
+      <div class="rec-error">
+        <p>We weren't able to load styling product recommendations right now. Please refresh the page and try again.</p>
+      </div>
+    `;
+    console.error('Recommendation 3 error:', err);
+  }
+}
+  
   async function loadRoutine() {
   const routineSection = document.getElementById('routineContent');
   routineSection.innerHTML = `
@@ -843,36 +907,7 @@ if (!reply) {
     console.error('Routine error:', err);
   }
 }
-  async function loadRecommendations2() {
-  const rec2Section = document.getElementById('recommendations2Content');
-  rec2Section.innerHTML = `
-    <div class="rec-loading">
-      <div class="rec-loading-spinner"></div>
-      <p>Finding styling and finishing products for your profile…</p>
-    </div>
-  `;
- 
-  try {
-    const response = await fetch('/.netlify/functions/recommend2', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ profile })
-    });
- 
-    if (!response.ok) throw new Error('Recommendation 2 fetch failed');
- 
-    const data = await response.json();
-    rec2Section.innerHTML = formatText(data.reply);
- 
-  } catch (err) {
-    rec2Section.innerHTML = `
-      <div class="rec-error">
-        <p>We weren't able to load styling product recommendations right now. Please refresh the page and try again.</p>
-      </div>
-    `;
-    console.error('Recommendation 2 error:', err);
-  }
-}
+  
 
     // ── START OVER ──
    function startOver() {
