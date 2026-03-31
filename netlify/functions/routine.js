@@ -41,8 +41,6 @@ INGREDIENT ACCURACY RULES:
 
 OUTPUT STRUCTURE — always in this exact order, using these exact headings:
 
-## Your Routine
-
 ### How Often to Wash
 [Specific frequency recommendation with reasoning tied to their scalp type and porosity]
 
