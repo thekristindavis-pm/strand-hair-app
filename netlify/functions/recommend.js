@@ -53,17 +53,8 @@ OUTPUT STRUCTURE — always in this exact order:
    - Mid-range pick ($15-$30): product name, approximate price, where to buy, why it works for this specific profile based on ingredients
    - Worth the splurge pick ($30+): product name, approximate price, where to buy, why it works for this specific profile based on ingredients
 
-2. YOUR ROUTINE
-   - Wash frequency — based on scalp type and porosity
-   - Wash day sequence — ordered steps using the specific products recommended above
-   - Weekly treatments — protein treatment frequency based on elasticity and breakage
-   - Deep moisture mask cadence
-   - Clarifying cadence — based on porosity and product buildup tendency
-   - Nightly routine — protective styling based on pattern and breakage type
-   - Seasonal adjustments — only if glycerin or climate is relevant to this profile
-
-3. ALLERGEN NOTE (only if allergens in profile)
-4. HEALTH CONTEXT NOTE (only if health_context is not NONE)
+2. ALLERGEN NOTE (only if allergens in profile)
+3. HEALTH CONTEXT NOTE (only if health_context is not NONE)
 
 TONE: warm, clear, empowering — like a knowledgeable friend who has done the research for you. Not clinical. Not a sales pitch.
 
