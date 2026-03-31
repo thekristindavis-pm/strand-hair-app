@@ -546,6 +546,23 @@
 </div>
 <div id="recommendationsContent"></div>
 </div>
+    <div id="recommendationsSection" style="display:none;">
+  <div class="rec-divider"></div>
+  <div class="rec-header">
+    <div class="rec-title">Your Product Recommendations</div>
+    <div class="rec-subtitle">Searched and selected for your specific profile</div>
+  </div>
+  <div id="recommendationsContent"></div>
+</div>
+ 
+<div id="routineSection" style="display:none;">
+  <div class="rec-divider"></div>
+  <div class="rec-header">
+    <div class="rec-title">Your Routine</div>
+    <div class="rec-subtitle">Built for your specific hair profile</div>
+  </div>
+  <div id="routineContent"></div>
+</div>
 
 <div class="guide-actions">
 <div class="guide-actions">
@@ -754,8 +771,9 @@
       document.getElementById('guideContent').innerHTML = html;
       showScreen('guide');
       window.scrollTo(0, 0);
-      loadRecommendations();
-    }
+     loadRecommendations();
+  loadRoutine();
+}
 
     // ── LOAD RECOMMENDATIONS ──
     async function loadRecommendations() {
@@ -789,17 +807,49 @@
         console.error('Recommendation error:', err);
       }
     }
+  async function loadRoutine() {
+  const routineSection = document.getElementById('routineContent');
+  routineSection.innerHTML = `
+    <div class="rec-loading">
+      <div class="rec-loading-spinner"></div>
+      <p>Building your personalised routine…</p>
+    </div>
+  `;
+  document.getElementById('routineSection').style.display = 'block';
+ 
+  try {
+    const response = await fetch('/.netlify/functions/routine', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ profile })
+    });
+ 
+    if (!response.ok) throw new Error('Routine fetch failed');
+ 
+    const data = await response.json();
+    routineSection.innerHTML = formatText(data.reply);
+ 
+  } catch (err) {
+    routineSection.innerHTML = `
+      <div class="rec-error">
+        <p>We weren't able to load your routine right now. Please refresh the page and try again.</p>
+      </div>
+    `;
+    console.error('Routine error:', err);
+  }
+}
 
     // ── START OVER ──
-    function startOver() {
-      messages = [];
-      profile = {};
-      questionCount = 0;
-      document.getElementById('messages').innerHTML = '';
-      document.getElementById('progressFill').style.width = '0%';
-      document.getElementById('recommendationsSection').style.display = 'none';
-      showScreen('welcome');
-    }
+   function startOver() {
+  messages = [];
+  profile = {};
+  questionCount = 0;
+  document.getElementById('messages').innerHTML = '';
+  document.getElementById('progressFill').style.width = '0%';
+  document.getElementById('recommendationsSection').style.display = 'none';
+  document.getElementById('routineSection').style.display = 'none';  // ADD THIS LINE
+  showScreen('welcome');
+}
   </script>
 </body>
 </html>
