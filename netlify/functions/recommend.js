@@ -53,8 +53,6 @@ OUTPUT STRUCTURE — always in this exact order:
    - Mid-range pick ($15-$30): product name, approximate price, where to buy, why it works for this specific profile based on ingredients
    - Worth the splurge pick ($30+): product name, approximate price, where to buy, why it works for this specific profile based on ingredients
 
-2. ALLERGEN NOTE (only if allergens in profile)
-3. HEALTH CONTEXT NOTE (only if health_context is not NONE)
 
 TONE: warm, clear, empowering — like a knowledgeable friend who has done the research for you. Not clinical. Not a sales pitch.
 
