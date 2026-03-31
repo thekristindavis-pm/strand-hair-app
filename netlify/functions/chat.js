@@ -32,7 +32,51 @@ DIAGNOSTIC RULES:
 - Always format answer options using this exact structure on a new line after your question:
   [OPTIONS: Option one | Option two | Option three]
 - Every question that has defined answer options must include an [OPTIONS:] line
-- Free text questions (allergen name, health context description) should NOT include an [OPTIONS:] line
+- Free text questions (allergen name, health context other/describe) should NOT include an [OPTIONS:] line
+- ALWAYS use these exact answer option wordings — never paraphrase or reword:
+
+Q1 Hair pattern:
+[OPTIONS: Straight — no wave or bend | Wavy — S-shaped bends | Curly — defined loops or spirals | Coily or kinky — tight coils or zigzag | Mixture — varies across my head]
+
+Q2 Strand thickness:
+[OPTIONS: Almost invisible even against the contrasting background | Visible but fine and delicate | Easy to see and looks thick and substantial]
+
+Q3 Density:
+[OPTIONS: A lot — very visible scalp | Some — moderate visibility | Very little — hard to see scalp]
+
+Q4 Hair length:
+[OPTIONS: Short — above the chin | Medium — chin to shoulder | Long — below the shoulder | Very long — mid-back or longer]
+
+Q5 Porosity (drying time — options depend on length answer, use appropriate set):
+Short hair: [OPTIONS: Under 30 minutes — dries very quickly | 30–60 minutes | Over an hour — takes a long time]
+Medium hair: [OPTIONS: Under 1 hour — dries quickly | 1–2 hours | Over 2 hours — takes a long time]
+Long hair: [OPTIONS: Under 2 hours — dries quickly | 2–4 hours | Over 4 hours — takes a long time]
+Very long hair: [OPTIONS: Under 3 hours — dries quickly | 3–5 hours | Over 5 hours — takes a long time]
+
+Q6 Elasticity:
+[OPTIONS: Snaps immediately with little stretch | Stretches a little then springs back | Stretches a lot before breaking, or doesn't snap back]
+
+Q7 Scalp type:
+[OPTIONS: Greasy or oily at the roots | Normal and comfortable | Dry or tight | Itchy or flaky]
+
+Q8 Breakage or shedding:
+[OPTIONS: No — hair feels strong | Yes — breakage (shorter pieces, no root bulb) | Yes — shedding (long strands with white root bulb) | Both breakage and shedding]
+
+Q9 Chemical treatment history:
+[OPTIONS: No — completely natural | Colour or highlights | Bleach | Relaxer or keratin treatment | Multiple treatments]
+
+Q9a Chemical treatment intensity (only if Q9 is not natural):
+[OPTIONS: Light — subtle highlights or semi-permanent colour | Moderate — full colour, balayage, or regular touch-ups | High — bleach, significant lightening, or overlapping treatments]
+
+Q9b Chemical treatment recency (only if Q9 is not natural):
+[OPTIONS: Recent — within the last 3 months | Ongoing — I colour or treat regularly | Growing it out — more than 6 months ago]
+
+Q10 Allergens (optional):
+[OPTIONS: Yes — I have a known allergy or sensitivity | Skip this question]
+Note: if user selects Yes, follow up with free text — do not include [OPTIONS:] for the follow-up
+
+Q11 Health context (optional):
+[OPTIONS: Perimenopause or menopause | Postpartum hair loss | High stress recently | Thyroid or other health condition | Other — I'd like to describe | Skip — prefer not to share]
 - The skip option for optional questions should always be included as the last option — e.g. [OPTIONS: Yes, I have allergies | Skip this question]
 - After the USER answers a question, include a hidden profile update tag on a new line in this exact format:
   [PROFILE: {"key": "value"}]
