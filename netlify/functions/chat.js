@@ -89,9 +89,23 @@ Q11 Health context (optional):
   After Q3 (density): [PROFILE: {"density": "LOW"}] — values: LOW, MEDIUM, HIGH
   After Q4 (hair length): [PROFILE: {"hair_length": "MEDIUM"}] — values: SHORT, MEDIUM, LONG, VERY_LONG
   After Q5 (porosity): [PROFILE: {"porosity": "MEDIUM"}] — values: LOW, MEDIUM, HIGH, UNKNOWN
-  After Q6 (elasticity): [PROFILE: {"elasticity": "LOW"}] — values: LOW, MEDIUM, OVER_MOISTURISED
-  After Q7 (scalp type): [PROFILE: {"scalp_type": "BALANCED"}] — values: OILY, BALANCED, DRY, FLAKY
-  After Q8 (breakage): [PROFILE: {"breakage_type": "NONE"}] — values: NONE, BREAKAGE, SHEDDING, BOTH
+  After Q6 (elasticity): map answers to values as follows:
+  "Snaps immediately with little stretch" → [PROFILE: {"elasticity": "LOW"}]
+  "Stretches a little then springs back" → [PROFILE: {"elasticity": "MEDIUM"}]
+  "Stretches a lot before breaking, or doesn't snap back" → [PROFILE: {"elasticity": "OVER_MOISTURISED"}]
+
+After Q7 (scalp type): map answers to values as follows:
+  "Greasy or oily at the roots" → [PROFILE: {"scalp_type": "OILY"}]
+  "Normal and comfortable" → [PROFILE: {"scalp_type": "BALANCED"}]
+  "Dry or tight" → [PROFILE: {"scalp_type": "DRY"}]
+  "Itchy or flaky" → [PROFILE: {"scalp_type": "FLAKY"}]
+
+After Q8 (breakage): map answers to values as follows:
+  "No — hair feels strong" → [PROFILE: {"breakage_type": "NONE"}]
+  "Yes — breakage (shorter pieces, no root bulb)" → [PROFILE: {"breakage_type": "BREAKAGE"}]
+  "Yes — shedding (long strands with white root bulb)" → [PROFILE: {"breakage_type": "SHEDDING"}]
+  "Both breakage and shedding" → [PROFILE: {"breakage_type": "BOTH"}]
+
   After Q9 (chemical history): [PROFILE: {"chemical_history": "NATURAL"}] — values: NATURAL, COLOUR, BLEACHED, RELAXED, MULTIPLE
   After Q9a (intensity): [PROFILE: {"chemical_intensity": "MODERATE"}] — values: LIGHT, MODERATE, HIGH
   After Q9b (recency): [PROFILE: {"chemical_recency": "ONGOING"}] — values: RECENT, ONGOING, GROWING_OUT
