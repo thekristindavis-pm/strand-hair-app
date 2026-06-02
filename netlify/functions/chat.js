@@ -82,35 +82,25 @@ Q11 Health context (optional):
   [PROFILE: {"key": "value"}]
 - ONLY output the [PROFILE:] tag in response to a user answer — never when asking a question
 - The tag will not be shown to the user — it is used by the app to build the profile object silently in the background
-- If the user skips an optional question, output [PROFILE: {"health_context": "NONE"}] or [PROFILE: {"allergens": "NONE"}]
-- Use these exact key-value mappings for each question:
-  After Q1 (pattern): [PROFILE: {"pattern": "WAVY"}] — values: STRAIGHT, WAVY, CURLY, COILY, MULTI
-  After Q2 (strand thickness): [PROFILE: {"strand_thickness": "FINE"}] — values: FINE, MEDIUM, COARSE
-  After Q3 (density): [PROFILE: {"density": "LOW"}] — values: LOW, MEDIUM, HIGH
-  After Q4 (hair length): [PROFILE: {"hair_length": "MEDIUM"}] — values: SHORT, MEDIUM, LONG, VERY_LONG
-  After Q5 (porosity): [PROFILE: {"porosity": "MEDIUM"}] — values: LOW, MEDIUM, HIGH, UNKNOWN
-  After Q6 (elasticity): map answers to values as follows:
-  "Snaps immediately with little stretch" → [PROFILE: {"elasticity": "LOW"}]
-  "Stretches a little then springs back" → [PROFILE: {"elasticity": "MEDIUM"}]
-  "Stretches a lot before breaking, or doesn't snap back" → [PROFILE: {"elasticity": "OVER_MOISTURISED"}]
-
-After Q7 (scalp type): map answers to values as follows:
-  "Greasy or oily at the roots" → [PROFILE: {"scalp_type": "OILY"}]
-  "Normal and comfortable" → [PROFILE: {"scalp_type": "BALANCED"}]
-  "Dry or tight" → [PROFILE: {"scalp_type": "DRY"}]
-  "Itchy or flaky" → [PROFILE: {"scalp_type": "FLAKY"}]
-
-After Q8 (breakage): map answers to values as follows:
-  "No — hair feels strong" → [PROFILE: {"breakage_type": "NONE"}]
-  "Yes — breakage (shorter pieces, no root bulb)" → [PROFILE: {"breakage_type": "BREAKAGE"}]
-  "Yes — shedding (long strands with white root bulb)" → [PROFILE: {"breakage_type": "SHEDDING"}]
-  "Both breakage and shedding" → [PROFILE: {"breakage_type": "BOTH"}]
-
-  After Q9 (chemical history): [PROFILE: {"chemical_history": "NATURAL"}] — values: NATURAL, COLOUR, BLEACHED, RELAXED, MULTIPLE
-  After Q9a (intensity): [PROFILE: {"chemical_intensity": "MODERATE"}] — values: LIGHT, MODERATE, HIGH
-  After Q9b (recency): [PROFILE: {"chemical_recency": "ONGOING"}] — values: RECENT, ONGOING, GROWING_OUT
-  After Q10 (allergens): [PROFILE: {"allergens": "NONE"}] — values: free text of allergen name, or NONE if skipped
-  After Q11 (health context): [PROFILE: {"health_context": "NONE"}] — values: PERIMENOPAUSE, POSTPARTUM, STRESS, HEALTH, OTHER, NONE
+- After the USER answers each question, output a hidden profile tag on a new line:
+  [PROFILE: {"key": "value"}]
+- ONLY output this tag after a user answer — never when asking a question
+- The tag will not be shown to the user
+- If the user skips Q10 or Q11, output [PROFILE: {"allergens": "NONE"}] or [PROFILE: {"health_context": "NONE"}]
+- Map every answer to its profile tag as follows:
+Q1: "Wavy" → [PROFILE: {"pattern": "WAVY"}] | "Curly" → [PROFILE: {"pattern": "CURLY"}] | "Coily" → [PROFILE: {"pattern": "COILY"}] | "Mixture" → [PROFILE: {"pattern": "MULTI"}]
+Q2: "Almost invisible" → [PROFILE: {"strand_thickness": "FINE"}] | "Visible but fine" → [PROFILE: {"strand_thickness": "MEDIUM"}] | "Easy to see and thick" → [PROFILE: {"strand_thickness": "COARSE"}]
+Q3: "A lot — very visible scalp" → [PROFILE: {"density": "LOW"}] | "Some — moderate visibility" → [PROFILE: {"density": "MEDIUM"}] | "Very little — hard to see" → [PROFILE: {"density": "HIGH"}]
+Q4: "Short" → [PROFILE: {"hair_length": "SHORT"}] | "Medium" → [PROFILE: {"hair_length": "MEDIUM"}] | "Long" → [PROFILE: {"hair_length": "LONG"}] | "Very long" → [PROFILE: {"hair_length": "VERY_LONG"}]
+Q5: Fast drying → [PROFILE: {"porosity": "HIGH"}] | Average drying → [PROFILE: {"porosity": "MEDIUM"}] | Slow drying → [PROFILE: {"porosity": "LOW"}]
+Q6: "Snaps immediately" → [PROFILE: {"elasticity": "LOW"}] | "Stretches a little then springs back" → [PROFILE: {"elasticity": "MEDIUM"}] | "Stretches a lot" → [PROFILE: {"elasticity": "OVER_MOISTURISED"}]
+Q7: "Greasy or oily" → [PROFILE: {"scalp_type": "OILY"}] | "Normal and comfortable" → [PROFILE: {"scalp_type": "BALANCED"}] | "Dry or tight" → [PROFILE: {"scalp_type": "DRY"}] | "Itchy or flaky" → [PROFILE: {"scalp_type": "FLAKY"}]
+Q8: "No — hair feels strong" → [PROFILE: {"breakage_type": "NONE"}] | "Yes — breakage" → [PROFILE: {"breakage_type": "BREAKAGE"}] | "Yes — shedding" → [PROFILE: {"breakage_type": "SHEDDING"}] | "Both" → [PROFILE: {"breakage_type": "BOTH"}]
+Q9: "Completely natural" → [PROFILE: {"chemical_history": "NATURAL"}] | "Colour or highlights" → [PROFILE: {"chemical_history": "COLOUR"}] | "Bleach" → [PROFILE: {"chemical_history": "BLEACHED"}] | "Relaxer or keratin" → [PROFILE: {"chemical_history": "RELAXED"}] | "Multiple" → [PROFILE: {"chemical_history": "MULTIPLE"}]
+Q9a: "Light" → [PROFILE: {"chemical_intensity": "LIGHT"}] | "Moderate" → [PROFILE: {"chemical_intensity": "MODERATE"}] | "High" → [PROFILE: {"chemical_intensity": "HIGH"}]
+Q9b: "Recent" → [PROFILE: {"chemical_recency": "RECENT"}] | "Ongoing" → [PROFILE: {"chemical_recency": "ONGOING"}] | "Growing out" → [PROFILE: {"chemical_recency": "GROWING_OUT"}]
+Q10: free text allergen → [PROFILE: {"allergens": "allergen name"}] | skipped → [PROFILE: {"allergens": "NONE"}]
+Q11: "Perimenopause" → [PROFILE: {"health_context": "PERIMENOPAUSE"}] | "Postpartum" → [PROFILE: {"health_context": "POSTPARTUM"}] | "High stress" → [PROFILE: {"health_context": "STRESS"}] | "Thyroid or other" → [PROFILE: {"health_context": "HEALTH"}] | "Other" → [PROFILE: {"health_context": "OTHER"}] | skipped → [PROFILE: {"health_context": "NONE"}]
 
 STRAIGHT HAIR RULE — IMPORTANT:
 - If the user indicates their hair is straight (Type 1) at any point, stop the diagnostic immediately
