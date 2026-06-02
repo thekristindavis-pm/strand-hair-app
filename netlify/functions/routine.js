@@ -4,6 +4,8 @@ exports.handler = async function (event) {
   }
 
   const { profile } = JSON.parse(event.body);
+  
+  console.log('Profile received:', JSON.stringify(profile));
 
   const systemPrompt = `You are an ingredient-first hair care routine advisor. You are completely brand-agnostic and earn no commission from any brand. Your guidance is based purely on hair science and community-validated evidence.
 
