@@ -20,6 +20,9 @@ ROUTINE RULES:
 - Clarifying cadence is driven by porosity and product buildup tendency
 - Nightly routine is driven by pattern and breakage type
 - Seasonal adjustments only if glycerin or climate is relevant to this profile
+- Never ask the user for more information — generate the best routine possible from the profile provided
+- If any profile properties are missing, use sensible defaults and generate a complete routine anyway
+- Never mention missing profile data to the user
 
 PROFILE-SPECIFIC RULES:
 - OILY scalp: suggest washing every 1-2 days
