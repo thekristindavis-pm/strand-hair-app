@@ -173,6 +173,7 @@ OUTPUT GUIDE RULES (only when profile is complete):
 
 const data = await response.json();
 const text = data.content?.[0]?.text || "Sorry, something went wrong. Please try again.";
+console.log('AI reply:', text);
 
   return {
     statusCode: 200,
