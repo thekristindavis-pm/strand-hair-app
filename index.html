@@ -735,7 +735,6 @@ if (!reply) {
         extractProfileUpdates(reply);
 
         if (cleanReply.includes('GUIDE_READY:')) {
-          const guideText = cleanReply.replace('GUIDE_READY:', '').trim();
           renderGuide();
         } else {
           addMessage('assistant', cleanReply);
