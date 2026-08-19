@@ -736,7 +736,7 @@ if (!reply) {
 
         if (cleanReply.includes('GUIDE_READY:')) {
           const guideText = cleanReply.replace('GUIDE_READY:', '').trim();
-          renderGuide(guideText);
+          renderGuide();
         } else {
           addMessage('assistant', cleanReply);
           messages.push({ role: 'assistant', content: cleanReply });
