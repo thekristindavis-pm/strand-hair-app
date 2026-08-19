@@ -544,9 +544,13 @@
     <div class="rec-title">Your Product Recommendations</div>
     <div class="rec-subtitle">Searched and selected for your specific profile</div>
   </div>
-  <div id="recommendationsContent"></div>
-  <div id="recommendations2Content"></div>
-  <div id="recommendations3Content"></div>
+<div id="recShampoo"></div>
+<div id="recConditioner"></div>
+<div id="recProtein"></div>
+<div id="recMoisture"></div>
+<div id="recLeavein"></div>
+<div id="recStyler"></div>
+<div id="recOil"></div>
 </div>
  
 <div id="routineSection" style="display:none;">
@@ -776,136 +780,178 @@ if (!reply) {
       document.getElementById('guideContent').innerHTML = html;
       showScreen('guide');
       window.scrollTo(0, 0);
-     loadRecommendations();
-  loadRecommendations2();
-  loadRecommendations3();
+     loadRecShampoo();
+loadRecConditioner();
+loadRecProtein();
+loadRecMoisture();
+loadRecLeavein();
+loadRecStyler();
+loadRecOil();
   loadRoutine();
 }
 
-    // ── LOAD RECOMMENDATIONS ──
-    async function loadRecommendations() {
-      const recSection = document.getElementById('recommendationsContent');
-      recSection.innerHTML = `
-        <div class="rec-loading">
-          <div class="rec-loading-spinner"></div>
-          <p>Finding the best products for your profile — searching current availability…</p>
-        </div>
-      `;
-      document.getElementById('recommendationsSection').style.display = 'block';
-
-      try {
-        const response = await fetch('/.netlify/functions/recommend', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ profile })
-        });
-
-        if (!response.ok) throw new Error('Recommendation fetch failed');
-
-        const data = await response.json();
-        recSection.innerHTML = formatText(data.reply);
-
-      } catch (err) {
-        recSection.innerHTML = `
-          <div class="rec-error">
-            <p>We weren't able to load product recommendations right now. Please refresh the page and try again.</p>
-          </div>
-        `;
-        console.error('Recommendation error:', err);
-      }
-    }
-
-  async function loadRecommendations2() {
-  const rec2Section = document.getElementById('recommendations2Content');
-  rec2Section.innerHTML = `
+   // ── LOAD RECOMMENDATIONS ──
+async function loadRecShampoo() {
+  const section = document.getElementById('recShampoo');
+  section.innerHTML = `
     <div class="rec-loading">
       <div class="rec-loading-spinner"></div>
-      <p>Finding conditioning and treatment products for your profile…</p>
+      <p>Finding shampoos for your profile…</p>
     </div>
   `;
- 
+  document.getElementById('recommendationsSection').style.display = 'block';
   try {
-    const response = await fetch('/.netlify/functions/recommend2', {
+    const response = await fetch('/.netlify/functions/recommend-shampoo', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ profile })
     });
- 
-    if (!response.ok) throw new Error('Recommendation 2 fetch failed');
- 
+    if (!response.ok) throw new Error('Shampoo fetch failed');
     const data = await response.json();
-    rec2Section.innerHTML = formatText(data.reply);
- 
+    section.innerHTML = formatText(data.reply);
   } catch (err) {
-    rec2Section.innerHTML = `
-      <div class="rec-error">
-        <p>We weren't able to load conditioning and treatment product recommendations right now. Please refresh the page and try again.</p>
-      </div>
-    `;
-    console.error('Recommendation 2 error:', err);
+    section.innerHTML = `<div class="rec-error"><p>We weren't able to load shampoo recommendations right now. Please refresh and try again.</p></div>`;
+    console.error('Shampoo error:', err);
   }
 }
-  async function loadRecommendations3() {
-  const rec3Section = document.getElementById('recommendations3Content');
-  rec3Section.innerHTML = `
+
+async function loadRecConditioner() {
+  const section = document.getElementById('recConditioner');
+  section.innerHTML = `
     <div class="rec-loading">
       <div class="rec-loading-spinner"></div>
-      <p>Finding your styling and finishing products…</p>
+      <p>Finding conditioners for your profile…</p>
     </div>
   `;
-
   try {
-    const response = await fetch('/.netlify/functions/recommend3', {
+    const response = await fetch('/.netlify/functions/recommend-conditioner', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ profile })
     });
-
-    if (!response.ok) throw new Error('Recommendation 3 fetch failed');
-
+    if (!response.ok) throw new Error('Conditioner fetch failed');
     const data = await response.json();
-    rec3Section.innerHTML = formatText(data.reply);
-
+    section.innerHTML = formatText(data.reply);
   } catch (err) {
-    rec3Section.innerHTML = `
-      <div class="rec-error">
-        <p>We weren't able to load styling product recommendations right now. Please refresh the page and try again.</p>
-      </div>
-    `;
-    console.error('Recommendation 3 error:', err);
+    section.innerHTML = `<div class="rec-error"><p>We weren't able to load conditioner recommendations right now. Please refresh and try again.</p></div>`;
+    console.error('Conditioner error:', err);
   }
 }
-  
-  async function loadRoutine() {
-  const routineSection = document.getElementById('routineContent');
-  routineSection.innerHTML = `
+
+async function loadRecProtein() {
+  const section = document.getElementById('recProtein');
+  section.innerHTML = `
     <div class="rec-loading">
       <div class="rec-loading-spinner"></div>
-      <p>Building your personalised routine…</p>
+      <p>Finding protein treatments for your profile…</p>
     </div>
   `;
-  document.getElementById('routineSection').style.display = 'block';
- 
   try {
-    const response = await fetch('/.netlify/functions/routine', {
+    const response = await fetch('/.netlify/functions/recommend-protein', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ profile })
     });
- 
-    if (!response.ok) throw new Error('Routine fetch failed');
- 
+    if (!response.ok) throw new Error('Protein fetch failed');
     const data = await response.json();
-    routineSection.innerHTML = formatText(data.reply);
- 
+    section.innerHTML = formatText(data.reply);
   } catch (err) {
-    routineSection.innerHTML = `
-      <div class="rec-error">
-        <p>We weren't able to load your routine right now. Please refresh the page and try again.</p>
-      </div>
-    `;
-    console.error('Routine error:', err);
+    section.innerHTML = `<div class="rec-error"><p>We weren't able to load protein treatment recommendations right now. Please refresh and try again.</p></div>`;
+    console.error('Protein error:', err);
   }
+}
+
+async function loadRecMoisture() {
+  const section = document.getElementById('recMoisture');
+  section.innerHTML = `
+    <div class="rec-loading">
+      <div class="rec-loading-spinner"></div>
+      <p>Finding deep moisture masks for your profile…</p>
+    </div>
+  `;
+  try {
+    const response = await fetch('/.netlify/functions/recommend-moisture', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ profile })
+    });
+    if (!response.ok) throw new Error('Moisture fetch failed');
+    const data = await response.json();
+    section.innerHTML = formatText(data.reply);
+  } catch (err) {
+    section.innerHTML = `<div class="rec-error"><p>We weren't able to load deep moisture mask recommendations right now. Please refresh and try again.</p></div>`;
+    console.error('Moisture error:', err);
+  }
+}
+
+async function loadRecLeavein() {
+  const section = document.getElementById('recLeavein');
+  section.innerHTML = `
+    <div class="rec-loading">
+      <div class="rec-loading-spinner"></div>
+      <p>Finding leave-in conditioners for your profile…</p>
+    </div>
+  `;
+  try {
+    const response = await fetch('/.netlify/functions/recommend-leavein', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ profile })
+    });
+    if (!response.ok) throw new Error('Leave-in fetch failed');
+    const data = await response.json();
+    section.innerHTML = formatText(data.reply);
+  } catch (err) {
+    section.innerHTML = `<div class="rec-error"><p>We weren't able to load leave-in conditioner recommendations right now. Please refresh and try again.</p></div>`;
+    console.error('Leave-in error:', err);
+  }
+}
+
+async function loadRecStyler() {
+  const section = document.getElementById('recStyler');
+  section.innerHTML = `
+    <div class="rec-loading">
+      <div class="rec-loading-spinner"></div>
+      <p>Finding styling products for your profile…</p>
+    </div>
+  `;
+  try {
+    const response = await fetch('/.netlify/functions/recommend-styler', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ profile })
+    });
+    if (!response.ok) throw new Error('Styler fetch failed');
+    const data = await response.json();
+    section.innerHTML = formatText(data.reply);
+  } catch (err) {
+    section.innerHTML = `<div class="rec-error"><p>We weren't able to load styling product recommendations right now. Please refresh and try again.</p></div>`;
+    console.error('Styler error:', err);
+  }
+}
+
+async function loadRecOil() {
+  const section = document.getElementById('recOil');
+  section.innerHTML = `
+    <div class="rec-loading">
+      <div class="rec-loading-spinner"></div>
+      <p>Finding sealing oils for your profile…</p>
+    </div>
+  `;
+  try {
+    const response = await fetch('/.netlify/functions/recommend-oil', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ profile })
+    });
+    if (!response.ok) throw new Error('Oil fetch failed');
+    const data = await response.json();
+    section.innerHTML = formatText(data.reply);
+  } catch (err) {
+    section.innerHTML = `<div class="rec-error"><p>We weren't able to load sealing oil recommendations right now. Please refresh and try again.</p></div>`;
+    console.error('Oil error:', err);
+  }
+}
 }
   
 
