@@ -964,6 +964,38 @@ async function loadRecOil() {
     console.error('Guide error:', err);
   }
 }
+
+   async function loadRoutine() {
+  const routineSection = document.getElementById('routineContent');
+  routineSection.innerHTML = `
+    <div class="rec-loading">
+      <div class="rec-loading-spinner"></div>
+      <p>Building your personalised routine…</p>
+    </div>
+  `;
+  document.getElementById('routineSection').style.display = 'block';
+ 
+  try {
+    const response = await fetch('/.netlify/functions/routine', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ profile })
+    });
+ 
+    if (!response.ok) throw new Error('Routine fetch failed');
+ 
+    const data = await response.json();
+    routineSection.innerHTML = formatText(data.reply);
+ 
+  } catch (err) {
+    routineSection.innerHTML = `
+      <div class="rec-error">
+        <p>We weren't able to load your routine right now. Please refresh the page and try again.</p>
+      </div>
+    `;
+    console.error('Routine error:', err);
+  }
+}
   
 
     // ── START OVER ──
