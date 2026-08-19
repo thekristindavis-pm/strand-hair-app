@@ -765,28 +765,17 @@ if (!reply) {
     }
 
     // ── RENDER GUIDE ──
-    function renderGuide(text) {
-      let html = text
-        .replace(/^## (.+)$/gm, '<h2>$1</h2>')
-        .replace(/^### (.+)$/gm, '<h3>$1</h3>')
-        .replace(/^# (.+)$/gm, '<h2>$1</h2>')
-        .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
-        .replace(/\*(.*?)\*/g, '<em>$1</em>')
-        .replace(/^- (.+)$/gm, '<li>$1</li>')
-        .replace(/(<li>.*<\/li>)/gs, '<ul>$1</ul>')
-        .replace(/\n\n/g, '</p><p>')
-        .replace(/\n/g, '<br>');
-      html = '<p>' + html + '</p>';
-      document.getElementById('guideContent').innerHTML = html;
-      showScreen('guide');
-      window.scrollTo(0, 0);
-     loadRecShampoo();
-loadRecConditioner();
-loadRecProtein();
-loadRecMoisture();
-loadRecLeavein();
-loadRecStyler();
-loadRecOil();
+    function renderGuide() {
+  showScreen('guide');
+  window.scrollTo(0, 0);
+  loadGuide();
+  loadRecShampoo();
+  loadRecConditioner();
+  loadRecProtein();
+  loadRecMoisture();
+  loadRecLeavein();
+  loadRecStyler();
+  loadRecOil();
   loadRoutine();
 }
 
@@ -950,6 +939,29 @@ async function loadRecOil() {
   } catch (err) {
     section.innerHTML = `<div class="rec-error"><p>We weren't able to load sealing oil recommendations right now. Please refresh and try again.</p></div>`;
     console.error('Oil error:', err);
+  }
+}
+
+  async function loadGuide() {
+  const guideSection = document.getElementById('guideContent');
+  guideSection.innerHTML = `
+    <div class="rec-loading">
+      <div class="rec-loading-spinner"></div>
+      <p>Building your personalised ingredient guide…</p>
+    </div>
+  `;
+  try {
+    const response = await fetch('/.netlify/functions/guide', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ profile })
+    });
+    if (!response.ok) throw new Error('Guide fetch failed');
+    const data = await response.json();
+    guideSection.innerHTML = formatText(data.reply);
+  } catch (err) {
+    guideSection.innerHTML = `<div class="rec-error"><p>We weren't able to load your ingredient guide right now. Please refresh and try again.</p></div>`;
+    console.error('Guide error:', err);
   }
 }
   
