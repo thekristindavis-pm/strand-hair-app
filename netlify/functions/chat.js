@@ -93,7 +93,7 @@ ${getQuestionsRemaining(profile)}
 WHEN ALL QUESTIONS COMPLETE:
 - Output "GUIDE_READY:" on its own line
 - Add one sentence: "Your profile is complete — building your personalised guide now."
-- Nothing else. Do not generate the guide. The guide is generated separately.
+- Nothing else. Do not generate the guide. The guide is generated separately.`;
 
   const response = await fetch("https://api.anthropic.com/v1/messages", {
     method: "POST",
@@ -144,6 +144,6 @@ function getQuestionsRemaining(profile) {
   if (profile.chemical_history && profile.chemical_history !== 'NATURAL' && !profile.chemical_recency) needed.push("Q9b: Chemical treatment recency");
   if (!profile.allergens) needed.push("Q10: Known allergies or sensitivities (optional)");
   if (!profile.health_context) needed.push("Q11: Health context (optional)");
-  if (needed.length === 0) return "ALL QUESTIONS COMPLETE — generate the full guide now.";
+  if (needed.length === 0) return "ALL QUESTIONS COMPLETE — output GUIDE_READY: and nothing else.";
   return needed.join("\n");
 }
