@@ -90,26 +90,10 @@ ${JSON.stringify(profile, null, 2)}
 QUESTIONS REMAINING:
 ${getQuestionsRemaining(profile)}
 
-GUIDE OUTPUT RULES (only when all questions complete):
-- Start with "GUIDE_READY:" on its own line
-- Structure: Profile Summary → Ingredient Priorities → Ingredients to Approach Thoughtfully → Label-Reading Cheat Sheet → Health Context Note (if applicable) → Allergen Note (if applicable)
-- Never name a brand as categorically the best
-- Overall formula always matters more than any single ingredient — caveat throughout
-- Sulphates: never recommend avoiding outright — formula context matters
-- Denatured alcohol: not categorically harmful — concentration and form matter. Fatty alcohols (cetyl, cetearyl, stearyl) are conditioning and fine.
-- Cocamidopropyl Betaine: co-surfactant, not primary cleanser
-- Ceramides: moisturising and barrier-supporting, not strengthening
-- Proteins: small hydrolysed proteins and amino acids for low elasticity. Large hydrolysed proteins only for very high porosity.
-- Bond repair: more efficacious than protein for breakage. Prioritise if chemical history is not NATURAL.
-- LOW elasticity + NATURAL: small proteins and bond repair priority — large proteins less relevant
-- Chemical history not NATURAL: calibrate bond repair by intensity + recency:
-  High + recent: maximum bond repair priority
-  High + growing out: moderate bond repair, shift to protein and moisture
-  Moderate + any: bond repair useful, formula context matters
-  Light + any: mild bond repair, protein-moisture balance more important
-- HIGH porosity: always include sealing oil, flag glycerin as climate-dependent
-- Health context present: add warm health context note at end — acknowledge context, explain internal vs external drivers, recommend appropriate specialist (GP/endocrinologist for perimenopause, GP/OB for postpartum, GP for stress). Mention ferritin, thyroid, hormone levels where relevant. No rosemary extract or topical niacinamide.
-- Allergens present: add allergen section — what to watch for on labels, common product types containing the allergen, reminder to verify independently`;
+WHEN ALL QUESTIONS COMPLETE:
+- Output "GUIDE_READY:" on its own line
+- Add one sentence: "Your profile is complete — building your personalised guide now."
+- Nothing else. Do not generate the guide. The guide is generated separately.
 
   const response = await fetch("https://api.anthropic.com/v1/messages", {
     method: "POST",
